@@ -2,8 +2,8 @@
 // Yazı tipi sorunu: pixelplay'de ı noktalı i'nin kopyası, altı yazı tipinde İ boş, resource'ta ı da boş.
 // Çözüm: her yazı tipinde ı = kendi i'sinin noktasız gövdesi, İ = kendi I'sı + i'nin noktası
 // (noktanın I'ya uzaklığı Ü'deki noktalarla aynı). Oyunun piksel tarzı korunur.
-// Metin sorunu: çevirmen İ ve ı görünmediği için I/i yazmış; düzeltmeler araclar/duzeltmeler.tsv'de.
-// Kullananlar: tr-yama.mjs (geliştiricinin aracı) ve kurucu.mjs (oyuncunun programı).
+// Metin sorunu: çevirmen İ ve ı görünmediği için I/i yazmış; düzeltmeler tools/duzeltmeler.tsv'de.
+// Kullananlar: pencere-kur.mjs (kurulum penceresinin çağırdığı giriş).
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { coz, kodla, yeni } from './png.mjs';
@@ -14,7 +14,7 @@ import { doluNoktalar, fntCoz, hazirla, kelimeDegistir, kelimeMaskesi, satirKayd
 export const ORIJINAL_SHA = '32331dab193613a01c9016947814d72b20da86b956d03548ac7e2f19a9c21e6c';
 
 // Paketin içerik parmak izi (sha256): girdi adları sırayla; görsellerin boyutu ve pikselleri, öteki dosyaların
-// baytları. Yamalı paketi tanımak için (kurucu.mjs): görselin sıkıştırılmış baytları zlib'e bağlı, pikselleri değil.
+// baytları. Yamalı paketi tanımak için (pencere-kur.mjs): görselin sıkıştırılmış baytları zlib'e bağlı, pikselleri değil.
 export function icerikIzi(paket) {
   const iz = crypto.createHash('sha256');
   for (const [ad, b] of paket) {
@@ -128,7 +128,7 @@ export const yaziTipi = (kume, ad) => { const f = { harf: kume.get(ad).fnt.harf,
 // dosyalar kaynaktaki Buffer'ların kendisi), sorun düzeltilemeyen yer sayısı (0 değilse paket eksik yamalı),
 // once / sonra yazı tipleri (pafta ve önizleme için).
 export function yamaUret(kaynak, { duzeltmelerMetni, yerlerMetni, log = console.log }) {
-  // --- metin düzeltmeleri (araclar/duzeltmeler.tsv) ---
+  // --- metin düzeltmeleri (tools/duzeltmeler.tsv) ---
   const { harita, duzelt, sayim } = duzeltmelerMetinden(duzeltmelerMetni);
   // Çeviri hataları: anlamı ya da hitabı yanlış, kelime kuralıyla düzeltilemeyen (aynı kelime başka yerde doğru)
   // görsel satırları. Görselin Loc.csv kaydı ve görseldeki satır birlikte değişir (görsel o kayıttan basılmış; satır
@@ -187,12 +187,12 @@ export function yamaUret(kaynak, { duzeltmelerMetni, yerlerMetni, log = console.
   }
 
   // --- görseller: çevirmen İ ve Ü'yü I ve U olarak çizmiş (oyun bu yazıları metinden değil görselden basıyor) ---
-  // Yerler araclar/gorsel-yerler.tsv'de (gorsel-ara.mjs bulur; yanlış kelime orijinal yazı tipiyle orada tutar).
+  // Yerler tools/gorsel-yerler.tsv'de (gorsel-ara.mjs bulur; yanlış kelime orijinal yazı tipiyle orada tutar).
   // Doğru kelime yamalı yazı tipiyle aynı yere basılır (gorsel.mjs kelimeDegistir); yer yoksa elle (aşağıda).
   const yollar = new Map([...kaynak.keys()].filter(a => a.endsWith('.png') && !a.startsWith('/fonts/')).map(a => [path.posix.basename(a, '.png'), a]));
   const tablo = yerlerMetni.split(/\r?\n/).filter(s => s && !s.startsWith('#')).map(s => s.split('\t'));
   // Tablo yolunun basamadığı yerler, paftada gözle bakılıp seçilen yolla (gorsel.mjs kelimeDegistir): "görsel doğru"
-  // (araclar/gorsel-teshis.mjs her basılamayan yerin bu yollarla sonucunu ve noktanın çevresini ölçer.)
+  // (tools/gorsel-teshis.mjs her basılamayan yerin bu yollarla sonucunu ve noktanın çevresini ölçer.)
   const elleYol = new Map([
     // uzunluğu değişen; yeniden basılınca kelimenin 2 piksel çevresinde başka bir şey yok
     ['BulletinInnerFilerTut Pasaporta', 'yeniden'], ['EndNews Mutabakatı', 'yeniden'], ['RulesInnerAsylumGrant PARMAK İZİ', 'yeniden'],
@@ -207,7 +207,7 @@ export function yamaUret(kaynak, { duzeltmelerMetni, yerlerMetni, log = console.
   ]);
   // Satır kaydırma: noktası üst ya da alt satırın harfine değen (ya da uzayınca yanındakine yapışan) kelimeye yer açar.
   // Tablo yolundan önce, orijinal görselde (gorsel.mjs satirKaydir denetler); kayan kelimenin tablodaki koordinatı
-  // kayma kadar düzeltilir. Nokta sonra varsayılan yolun temizlik denetiminden geçer. Koordinatlar araclar/harita.mjs ile.
+  // kayma kadar düzeltilir. Nokta sonra varsayılan yolun temizlik denetiminden geçer. Koordinatlar tools/harita.mjs ile.
   const kaydirmalar = new Map([
     // GEÇERLİ: satırı 1 yukarı: TARİH:'in noktası (73,37) üst satırın R'sine ve L'sine çapraz değiyordu. TARİH: yerinde
     // kalır: yanındaki siyah nokta (82,38; İngilizcede 86,36) büyük olasılıkla oyunun tarihi basacağı yerin işareti.

@@ -1,13 +1,17 @@
 # Papers, Please – Türkçe Yama
 
-Papers, Please'in Türkçesi oyunla birlikte gelir ama yazı tiplerinde **İ** ve **ı** harfleri eksiktir: bu harfler ya boş görünür ya da noktalı i olarak çıkar, birçok kelime de bu yüzden yanlış yazılmıştır ("BITIŞ TARIHI"). Bu yama oyunun Türkçesini onarır.
+Papers, Please'in Türkçesi oyunla birlikte gelir ama yazı tiplerinde **İ** ve **ı** harfleri eksiktir: bu harfler ya boş görünür ya da noktalı i olarak çıkar, birçok kelime de bu yüzden yanlış yazılmıştır ("BITIŞ TARIHI"). Bu yama oyunun Türkçesini onarır. Tek dosya indirilir, tek pencereden kurulur, aynı pencereden kaldırılır.
+
+<p align="center">
+  <img src="gorseller/pencere.png" width="620" alt="Papers, Please Türkçe Yama penceresi">
+</p>
 
 <p align="center">
   <a href="https://github.com/vechiron/PapersPlease-TR/releases/latest/download/PapersPleaseTR-Kurulum.exe"><img src="gorseller/dugme-indir.png" width="210" alt="Yamayı indir"></a>
 </p>
 
 <p align="center">
-  PapersPleaseTR-Kurulum.exe, 92 MB · <a href="https://github.com/vechiron/PapersPlease-TR/releases">Tüm sürümler</a>
+  PapersPleaseTR-Kurulum.exe, 35 MB · <a href="https://github.com/vechiron/PapersPlease-TR/releases">Tüm sürümler</a>
 </p>
 
 <p align="center">
@@ -38,105 +42,87 @@ Papers, Please'in Türkçesi oyunla birlikte gelir ama yazı tiplerinde **İ** v
 
 ## Gereksinimler
 
-- Papers, Please, Windows (test edilen sürüm: 1.4.11.124, Steam)
+- Papers, Please'in Steam sürümü, Windows 10 ya da 11 (64 bit). Yama oyunun 1.4.11.124 sürümü için hazırlandı.
 
-Başka bir şey gerekmez. Kurulum programı oyunun Türkçe paketini tanımazsa (başka bir sürüm ya da başka bir yamayla değiştirilmiş paket) hiçbir dosyaya dokunmaz.
+Başka bir program kurmanız gerekmez.
 
-## Kurulum (3 adım)
+## Kurulum
 
-1. **[PapersPleaseTR-Kurulum.exe](https://github.com/vechiron/PapersPlease-TR/releases/latest/download/PapersPleaseTR-Kurulum.exe)** dosyasını indirin.
-2. Çalıştırın. Windows "Bilinmeyen yayımcı" (SmartScreen) uyarısı verirse **Ek bilgi > Yine de çalıştır** deyin; program dijital olarak imzalı olmadığı için bu uyarı normaldir.
-3. Açılan pencerede **1** yazıp Enter'a basın. Oyun klasörü Steam'in kayıtlarından otomatik bulunur; bulunamazsa program klasörün yolunu sorar (Steam'de oyuna sağ tıklayın > **Yönet > Yerel dosyalara göz at**, açılan pencerenin adres çubuğundaki yol). Oyunu açın, hepsi bu.
+1. Oyunu kapatın.
+2. [PapersPleaseTR-Kurulum.exe](https://github.com/vechiron/PapersPlease-TR/releases/latest/download/PapersPleaseTR-Kurulum.exe) dosyasını indirip açın. Nereye indirdiğiniz önemli değil.
+3. Program oyunun klasörünü Steam'den kendisi bulur; bulamazsa **Göz At** ile gösterin (içinde `PapersPlease.exe` olan).
+4. **Kur**'a basın. Birkaç saniye sürer.
+5. Oyunu açın. Yazılar Türkçe değilse oyunun dil seçeneğinden Türkçeyi seçin.
 
-**Kaldırmak için** programı yeniden çalıştırın: yama kuruluysa **1** yamayı kaldırır ve oyunla gelen Türkçe paketi geri koyar.
+Eski sürümü (siyah pencereli olanı) kurduysanız kaldırmanız gerekmez: yeni program onu tanır, isterseniz **Kaldır** ile kaldırır.
 
-**Yazılar Türkçe görünmüyorsa:** oyunun dil seçeneğinden Türkçe'yi seçin.
+### Windows neden "güvenli değil" diyor?
 
-**Oyun güncellenirse:** Steam'in güncellemesi ya da "Oyun dosyalarının bütünlüğünü doğrula" işlemi oyunla gelen paketi geri getirip yamayı kaldırabilir. O zaman programı yeniden çalıştırın. Güncelleme Türkçe paketin kendisini değiştirdiyse program paketi tanımaz ve dokunmaz; yamanın yeni sürümü gerekir.
+Programı ilk açışınızda Windows "Bilgisayarınızı korudu" ya da "Bilinmeyen yayımcı" uyarısı gösterebilir. **Ek bilgi > Yine de çalıştır** deyin.
 
-## Antivirüs uyarısı
+Bu uyarı programda zararlı bir şey bulunduğu için değil, program dijital olarak imzalı olmadığı için çıkar. İmza sertifikası her yıl yenilenen, ücretli bir belge; ücretsiz dağıtılan bu yama için alınmadı. Programın kaynak kodu bu depoda, indirdiğiniz dosyayı da [Güvenlik](#güvenlik) bölümündeki kodla doğrulayabilirsiniz.
 
-Bazı antivirüsler kurulum programını "şüpheli" olarak işaretleyebilir. Bu bir yanlış alarmdır. Programın yapısı antivirüslerin gözünde zararlı yazılımlara benzer:
+### Pencerede ne yazıyor?
 
-- İçinde başka bir program taşır: `PapersPleaseTR-Kurulum.exe`, resmî Node.js v24.18.0 programının bir kopyasıdır; içine kurulum betiği eklenmiş, simgesi ve dosya bilgisi değiştirilmiştir. Dosyanın 92 MB olmasının nedeni budur.
-- Bir oyunun dosyasını değiştirir.
-- Dijital olarak imzalı değildir.
-
-Kurulum programının bütün kaynak kodu bu depodadır; kendiniz derleyebilirsiniz (aşağıda: **Derleme**).
-
-İndirdiğiniz dosyanın buradaki sürüm olduğunu karmasıyla doğrulayabilirsiniz: dosyanın bulunduğu klasörde PowerShell'e `Get-FileHash .\PapersPleaseTR-Kurulum.exe` yazın. Çıkan değer aşağıdakiyle aynı olmalıdır (büyük/küçük harf fark etmez).
-
-| dosya (v1.0.0) | SHA-256 |
+| yazı | ne yapmalı |
 |---|---|
-| `PapersPleaseTR-Kurulum.exe` | `c35bb1890217cec36ef327b274a609dad6c4334b7a5ce2d37eafe261a96dbc36` |
-| `Node.js-LICENSE.txt` | `148eacf7863ef4329224a29398623077200a27194aa075569faf4a0a85566ca5` |
+| **Yama kurulu** | Oyunu açabilirsiniz. |
+| **Yama kurulu değil** | **Kur**'a basın. Yamayı daha önce kurduysanız Steam oyunun dosyalarını yenilemiş demektir. |
+| **Oyunun sürümü tanınmadı** | Oyun güncellenmiş ya da Türkçe paketi değiştirilmiş; program hiçbir şeye dokunmaz. Steam'de oyuna sağ tıklayıp **Özellikler > Yüklü Dosyalar**'dan dosyaların bütünlüğünü doğrulayın, pencerede **Yenile**'ye basın. Yazı değişmezse yamanın yeni sürümü gerekir. |
 
-Güncel VirusTotal sonucu: [PapersPleaseTR-Kurulum.exe](https://www.virustotal.com/gui/file/c35bb1890217cec36ef327b274a609dad6c4334b7a5ce2d37eafe261a96dbc36)
+### Kaldırma
+
+Oyunu kapatın, pencerede **Kaldır**'a basın: oyunun kendi Türkçe paketi geri konur.
+
+## Güvenlik
+
+- Programın kodunda internete bağlanan hiçbir şey yoktur; yönetici izni istemez. Alttaki Kick, YouTube ve Discord düğmeleri yalnızca siz tıklarsanız sayfayı tarayıcınızda açar.
+- Oyunun hiçbir dosyasını içinde taşımaz: onarılmış paketi sizin bilgisayarınızdaki Türkçe paketten üretir. Paketin özgün hâli ya da ürettiği sonuç beklenenle aynı değilse oyuna hiçbir şey yazmaz.
+- Oyunun tek bir dosyasını değiştirir: `PapersPlease_Data\StreamingAssets\loc\tr.zip`. Yedeğini önce `%LOCALAPPDATA%\PapersPleaseTR` klasörüne alır.
+- Oyun açıkken hiçbir şey yazmaz.
+- İmzasız olduğu ve içinde Node.js taşıdığı için bazı antivirüsler uyarı verebilir.
+
+İndirdiğiniz dosyayı PowerShell'de `Get-FileHash .\PapersPleaseTR-Kurulum.exe` ile doğrulayabilirsiniz:
+
+| dosya (sürüm 1.1.0) | SHA-256 |
+|---|---|
+| `PapersPleaseTR-Kurulum.exe` | `ed5e8d88e1e9573be6382a000c8a3c6b2b72b832112f013b5f7143ef52c787f1` |
+| `Node.js-LICENSE.txt` | `ed34dd8e3f0a78dbaf00d0444ce8e285b015b765379c2e17880455f70370f8e9` |
+
+## Sorun bildirme
+
+Yanlış, tuhaf ya da eksik bir metin görürseniz [Discord sunucumdan](https://discord.gg/pGhysmFGEE), mümkünse ekran görüntüsüyle bildirin. Kurulum sorununda pencerenin günlüğüne sağ tıklayıp **Günlüğü kopyala** deyin ve metni ekleyin; ayrıntılar `%LOCALAPPDATA%\PapersPleaseTR\kurulum.log` dosyasındadır. Bu depo yorumlara ve bildirimlere kapalı.
+
+## Destek
+
+Yama ücretsiz olarak herkesin kullanımına açık. Beğenip destek olmak isteyenler [Kick kanalıma](https://kick.com/vechiron) abone olabilir. Yaptığım öteki Türkçe yamalar [GitHub sayfamda](https://github.com/vechiron?tab=repositories).
 
 <details>
 <summary><b>Geliştiriciler ve meraklılar için</b></summary>
 
 ### Nasıl çalışır?
 
-- Program oyunun hiçbir dosyasını içinde taşımaz. Yamalı Türkçe paketi o an sizin bilgisayarınızdaki paketten (`PapersPlease_Data\StreamingAssets\loc\tr.zip`) üretir.
-- Önce paketin oyunla geldiği hâli olduğunu karmasıyla denetler. Üretilen paket yamanın beklenen sonucuyla birebir aynı değilse hiçbir şey yazmaz.
-- Oyunla gelen paketin yedeğini `%LOCALAPPDATA%\PapersPleaseTR\tr.zip` olarak alır; kaldırırken buradan geri koyar. Ne yaptığını aynı klasördeki `kurulum.log` dosyasına yazar.
-- Yeni paketi önce geçici bir dosyaya yazıp geri okuyarak denetler, sonra eskisinin yerine tek adımda geçirir. Oyun açıksa kapanmasını bekler.
-- Oyun klasöründe Türkçe paketten başka hiçbir dosyayı değiştirmez.
-
-Komut satırından oyun klasörü verilebilir: `PapersPleaseTR-Kurulum.exe --oyun "D:\Oyunlar\Papers Please"`.
+- Önce Türkçe paketin oyunla geldiği hâlde olduğunu karmasıyla denetler, sonra onarılmış paketi bellekte üretir: yazı tiplerine iki harfi ekler, metindeki kelimeleri düzeltir, görsellerdeki kelimeleri oyunun yazı tipiyle yeniden çizer.
+- Ürettiği paketin içeriği (metinler ve görsellerin pikselleri) beklenen izle aynı değilse durur.
+- Yeni paketi önce geçici bir dosyaya yazıp geri okuyarak denetler, sonra eskisinin yerine tek adımda geçirir.
+- `PapersPleaseTR-Kurulum.exe` küçük bir C# penceresidir. İçinde resmî Node.js v24.22.1 ve `tools/` sıkıştırılmış olarak durur; bunlar geçici bir klasöre açılır, pencere kapanınca silinir.
+- Node.js kuruluysa pencere olmadan da çalışır: `node tools/pencere-kur.mjs durum --oyun "<oyun klasörü>"` (`kur` ve `geri-al` da var).
 
 ### Depo düzeni
 
-| dosya | ne |
+| yer | ne |
 |---|---|
-| `araclar/kurucu.mjs` | kurulum programı: oyunu bulur, yamayı kurar ya da kaldırır |
-| `araclar/yama.mjs` | yamanın kendisi: oyunla gelen paketten yamalı paketi üretir (yazı tipi, metin, görsel) |
-| `araclar/duzeltmeler.tsv` | metin düzeltmeleri (yanlış → doğru) |
-| `araclar/gorsel-yerler.tsv` | görsellerde düzeltilecek kelimelerin yeri |
-| `araclar/gorsel.mjs` | görsellerdeki yazıyı bulma ve yeniden çizme |
-| `araclar/metin.mjs` | `Loc.csv` ve `Text.xml` düzeltmesi |
-| `araclar/png.mjs`, `araclar/zip.mjs` | PNG ve zip okuma, yazma |
-| `araclar/simge.mjs` | programın simgesi |
-| `araclar/kurucu-derle.mjs` | programı exe'ye derler ve sahte bir oyun klasöründe sınar |
+| `uygulama/` | pencerenin kaynağı (C#, WinForms) ve alttaki simgeler |
+| `tools/pencere-kur.mjs` | pencerenin çağırdığı giriş: durum, kur, geri al |
+| `tools/yama.mjs` | yamanın kendisi: oyunla gelen paketten onarılmış paketi üretir |
+| `tools/duzeltmeler.tsv` | metin düzeltmeleri (yanlış → doğru) |
+| `tools/gorsel-yerler.tsv` | görsellerde düzeltilecek kelimelerin yeri |
+| `tools/gorsel.mjs`, `tools/metin.mjs` | görsellerdeki yazıyı bulma ve yeniden çizme; `Loc.csv` ve `Text.xml` düzeltmesi |
+| `tools/png.mjs`, `tools/zip.mjs` | PNG ve zip okuma, yazma |
 
-Kodun yorumlarında adı geçen `gorsel-ara.mjs`, `gorsel-teshis.mjs`, `harita.mjs`, `tr-yama.mjs`, `yayin.mjs` geliştirme sırasında oyunun klasöründe kullanılan araçlardır; oyunun dosyalarını okuyup yazdıkları için bu depoda yoktur.
-
-### Derleme
-
-Gerekenler: Windows, [Node.js](https://nodejs.org/) v24 (v1.0.0 v24.18.0 ile derlendi), internet bağlantısı (esbuild, postject ve resedit-cli `npx` ile indirilir; Node.js'in lisansı GitHub'dan).
-
-1. Oyunla gelen Türkçe paketi (`PapersPlease_Data\StreamingAssets\loc\tr.zip`) depoda `yedek\tr.zip` olarak kopyalayın. Yama kuruluysa paket değişmiştir; o zaman yedeği kullanın: `%LOCALAPPDATA%\PapersPleaseTR\tr.zip`.
-2. Derleyin:
-
-   ```bat
-   node araclar/kurucu-derle.mjs
-   ```
-
-Çıktı: `derleme\PapersPleaseTR-Kurulum.exe` ve `derleme\Node.js-LICENSE.txt`. Betik exe'yi sahte bir oyun klasöründe sınar (kur, kaldır, tanınmayan paket); sonunda "Derleme ve sınama tamam." yazmalıdır. Node.js v24.18.0 ile derlenen exe, **Antivirüs uyarısı** bölümündeki SHA-256 ile aynı çıkmalıdır; böylece indirdiğiniz exe'nin bu kaynak koddan derlendiğini kendiniz doğrulayabilirsiniz. Exe'ye çevirmeden denemek için: `node araclar/kurucu.mjs --oyun "<oyun klasörü>"`.
-
-### Yeni sürüm yayınlama (geliştiriciler için)
-
-1. Sürüm numarasını `araclar/kurucu.mjs`'te (`SURUM`) güncelleyin; exe'nin dosya bilgisi buradan okunur.
-2. Derleyin.
-3. **Antivirüs uyarısı** bölümündeki sürümü, karmaları ve VirusTotal bağlantısını yeni dosyalara göre güncelleyin. Bağlantının sonuç göstermesi için exe'yi VirusTotal'a bir kez yükleyin.
-4. Değişiklikleri gönderip sürümü [GitHub CLI](https://cli.github.com/) ile yayınlayın:
-
-   ```bat
-   gh release create vX.Y.Z derleme\PapersPleaseTR-Kurulum.exe derleme\Node.js-LICENSE.txt --title "Papers, Please TR vX.Y.Z" --notes "Değişiklikler..."
-   ```
-
-   Dosya adlarını değiştirmeyin; README'deki "en son sürümü indir" bağlantıları bu adlara göre çalışır.
+Yorumlarda adı geçen `gorsel-ara.mjs`, `gorsel-teshis.mjs` ve `harita.mjs` geliştirirken kullanılan araçlardır, bu depoda yoktur. Pencerenin kapak resmi ve logosu oyundan geldiği için depoda değil, yalnızca indirilen programın içindedir.
 
 </details>
-
-## Sorun bildirme
-
-Yanlış, tuhaf ya da eksik bir metin görürseniz veya kurulumda sorun yaşarsanız [Discord sunucumdan](https://discord.gg/pGhysmFGEE), mümkünse ekran görüntüsüyle bildirin. Bu depo yorumlara ve bildirimlere kapalı.
-
-## Destek
-
-Yama ücretsiz olarak herkesin kullanımına açık. Beğenip destek olmak isteyenler [Kick kanalıma](https://kick.com/vechiron) abone olabilir. Yaptığım öteki Türkçe yamalar [GitHub sayfamda](https://github.com/vechiron?tab=repositories).
 
 ## İletişim
 
@@ -148,6 +134,7 @@ Oyunun yapımcıları ya da hak sahipleri bu yamayla ilgili her türlü isteği,
 
 ## Lisans
 
-- Kod ve tablolar (`araclar/`): MIT lisanslı, © 2026 Vechiron (bkz. `LICENSE`).
-- Papers, Please, Lucas Pope'un eseridir; oyunla gelen Türkçe çeviri oyunun parçasıdır. Bu depo ve kurulum programı oyunun hiçbir dosyasını içermez; tablolarda yalnızca düzeltilen kelimeler ve yerleri vardır.
-- Kurulum programı Node.js'i (MIT) içerir; lisansı `Node.js-LICENSE.txt`, sürüm sayfasında exe ile birlikte.
+- Kod ve tablolar (`tools/`, `uygulama/`): MIT, bkz. `LICENSE`.
+- Programın içindeki Node.js'in lisansı sürüm sayfasında: `Node.js-LICENSE.txt`.
+
+Papers, Please, Lucas Pope'un eseridir; oyunla gelen Türkçe çeviri oyunun parçasıdır. Depodaki tablolarda yalnızca düzeltilen kelimeler ve yerleri vardır. Bu yama resmî değildir ve oyunun yapımcısıyla bir bağı yoktur.

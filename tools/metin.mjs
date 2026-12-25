@@ -1,5 +1,5 @@
 // Metin düzeltmeleri: duzeltmeler.tsv'deki kurallar ve dil paketinin metin dosyaları (Loc.csv, Text.xml).
-// tr-yama.mjs (metni düzeltir) ve gorsel-ara.mjs (görsellerdeki aynı kelimeleri arar) birlikte kullanır.
+// yama.mjs (metni düzeltir) ve gorsel-ara.mjs (görsellerdeki aynı kelimeleri arar) birlikte kullanır.
 import fs from 'node:fs';
 
 export const HARF = 'A-Za-zÇĞİIıÖŞÜçğiöşüâîû';
