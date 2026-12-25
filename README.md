@@ -33,6 +33,15 @@ Papers, Please'in Türkçesi oyunla birlikte gelir ama yazı tiplerinde **İ** v
 
 Çeviri baştan yapılmadı; metnin geri kalanı oyunla geldiği gibidir.
 
+## Oyunda nasıl görünüyor?
+
+<p align="center">
+  <img src="gorseller/konusma.png" width="49%" alt="Müfettişin sözleri: Pekala. Buranın memuru sensin. Kural kitabı: Dışişleri Bakanlığı, Kurallar ve Tüzük, İçindekiler">
+  <img src="gorseller/acilis.png" width="49%" alt="Oyunun açılışı: Ekim ayı kurası çekildi ve kuradan isminiz çıktı.">
+</p>
+
+<sub>Oyunun Steam sayfasındaki ekran görüntülerine yamalı paketin metni, yazı tipleri ve çizimleri yerleştirilerek hazırlandı.</sub>
+
 ## Önce ve sonra
 
 <p align="center">
