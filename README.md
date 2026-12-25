@@ -1,6 +1,26 @@
-# Papers, Please TR: oyunla gelen Türkçe çevirinin düzeltmesi
+# Papers, Please – Türkçe Yama
 
-Papers, Please'in Türkçe dil paketi oyunla birlikte gelir, ama yazı tiplerinde **İ** ve **ı** harfleri eksiktir: oyunda bu harfler ya boş görünür ya da noktalı i olarak çıkar. Çeviride de bu yüzden birçok kelime I ve i ile yazılmıştır ("BITIŞ TARIHI"). Bu yama oyunla gelen Türkçe çeviriyi düzeltir:
+Papers, Please'in Türkçesi oyunla birlikte gelir ama yazı tiplerinde **İ** ve **ı** harfleri eksiktir: bu harfler ya boş görünür ya da noktalı i olarak çıkar, birçok kelime de bu yüzden yanlış yazılmıştır ("BITIŞ TARIHI"). Bu yama oyunun Türkçesini onarır.
+
+<p align="center">
+  <a href="https://github.com/vechiron/PapersPlease-TR/releases/latest/download/PapersPleaseTR-Kurulum.exe"><img src="gorseller/dugme-indir.png" width="210" alt="Yamayı indir"></a>
+</p>
+
+<p align="center">
+  PapersPleaseTR-Kurulum.exe, 92 MB · <a href="https://github.com/vechiron/PapersPlease-TR/releases">Tüm sürümler</a>
+</p>
+
+<p align="center">
+  Hazırlayan: <b>Vechiron</b>
+</p>
+
+<p align="center">
+  <a href="https://kick.com/vechiron"><img src="gorseller/dugme-kick.png" width="104" alt="Kick"></a>
+  <a href="https://www.youtube.com/@vechiron"><img src="gorseller/dugme-youtube.png" width="134" alt="YouTube"></a>
+  <a href="https://discord.gg/pGhysmFGEE"><img src="gorseller/dugme-discord.png" width="128" alt="Discord"></a>
+</p>
+
+## Neler düzeltildi?
 
 - Oyunun 10 yazı tipine **İ** ve **ı** harfleri, her yazı tipinin kendi piksel tarzında eklenir.
 - Metinde 251 kelimenin yazımı 473 yerde düzeltilir: "BITIŞ TARIHI" → "BİTİŞ TARİHİ", "GEÇERLILIK" → "GEÇERLİLİK".
@@ -9,16 +29,12 @@ Papers, Please'in Türkçe dil paketi oyunla birlikte gelir, ama yazı tiplerind
 
 Çeviri baştan yapılmadı; metnin geri kalanı oyunla geldiği gibidir.
 
+## Önce ve sonra
+
 <p align="center">
   <img src="gorseller/metin.png" width="49%" alt="Oyunun metinleri, üstte oyunla gelen, altta yamalı: GİRİŞ İZNİ VERİLDİ, ARSTOTZKA'YA HOŞ GELDİNİZ, Ailenin ilaca ihtiyacı var">
   <img src="gorseller/belgeler.png" width="49%" alt="Belgelere resim olarak çizilmiş yazılar, solda oyunla gelen, sağda yamalı: SAHTE OBRİSTAN BELGELERİ Mİ LAZIM?, AİTTİR, İLTİCA TALEBİ">
 </p>
-
-Hazırlayan: **Vechiron**
-
-### ⬇ [Kurulum dosyasını indir (PapersPleaseTR-Kurulum.exe)](https://github.com/vechiron/PapersPlease-TR/releases/latest/download/PapersPleaseTR-Kurulum.exe)
-
-Tüm sürümler: [Releases](https://github.com/vechiron/PapersPlease-TR/releases)
 
 ## Gereksinimler
 
@@ -57,7 +73,10 @@ Kurulum programının bütün kaynak kodu bu depodadır; kendiniz derleyebilirsi
 
 Güncel VirusTotal sonucu: [PapersPleaseTR-Kurulum.exe](https://www.virustotal.com/gui/file/c35bb1890217cec36ef327b274a609dad6c4334b7a5ce2d37eafe261a96dbc36)
 
-## Nasıl çalışır?
+<details>
+<summary><b>Geliştiriciler ve meraklılar için</b></summary>
+
+### Nasıl çalışır?
 
 - Program oyunun hiçbir dosyasını içinde taşımaz. Yamalı Türkçe paketi o an sizin bilgisayarınızdaki paketten (`PapersPlease_Data\StreamingAssets\loc\tr.zip`) üretir.
 - Önce paketin oyunla geldiği hâli olduğunu karmasıyla denetler. Üretilen paket yamanın beklenen sonucuyla birebir aynı değilse hiçbir şey yazmaz.
@@ -67,7 +86,7 @@ Güncel VirusTotal sonucu: [PapersPleaseTR-Kurulum.exe](https://www.virustotal.c
 
 Komut satırından oyun klasörü verilebilir: `PapersPleaseTR-Kurulum.exe --oyun "D:\Oyunlar\Papers Please"`.
 
-## Depo düzeni
+### Depo düzeni
 
 | dosya | ne |
 |---|---|
@@ -83,7 +102,7 @@ Komut satırından oyun klasörü verilebilir: `PapersPleaseTR-Kurulum.exe --oyu
 
 Kodun yorumlarında adı geçen `gorsel-ara.mjs`, `gorsel-teshis.mjs`, `harita.mjs`, `tr-yama.mjs`, `yayin.mjs` geliştirme sırasında oyunun klasöründe kullanılan araçlardır; oyunun dosyalarını okuyup yazdıkları için bu depoda yoktur.
 
-## Derleme
+### Derleme
 
 Gerekenler: Windows, [Node.js](https://nodejs.org/) v24 (v1.0.0 v24.18.0 ile derlendi), internet bağlantısı (esbuild, postject ve resedit-cli `npx` ile indirilir; Node.js'in lisansı GitHub'dan).
 
@@ -96,7 +115,7 @@ Gerekenler: Windows, [Node.js](https://nodejs.org/) v24 (v1.0.0 v24.18.0 ile der
 
 Çıktı: `derleme\PapersPleaseTR-Kurulum.exe` ve `derleme\Node.js-LICENSE.txt`. Betik exe'yi sahte bir oyun klasöründe sınar (kur, kaldır, tanınmayan paket); sonunda "Derleme ve sınama tamam." yazmalıdır. Node.js v24.18.0 ile derlenen exe, **Antivirüs uyarısı** bölümündeki SHA-256 ile aynı çıkmalıdır; böylece indirdiğiniz exe'nin bu kaynak koddan derlendiğini kendiniz doğrulayabilirsiniz. Exe'ye çevirmeden denemek için: `node araclar/kurucu.mjs --oyun "<oyun klasörü>"`.
 
-## Yeni sürüm yayınlama (geliştiriciler için)
+### Yeni sürüm yayınlama (geliştiriciler için)
 
 1. Sürüm numarasını `araclar/kurucu.mjs`'te (`SURUM`) güncelleyin; exe'nin dosya bilgisi buradan okunur.
 2. Derleyin.
@@ -108,6 +127,24 @@ Gerekenler: Windows, [Node.js](https://nodejs.org/) v24 (v1.0.0 v24.18.0 ile der
    ```
 
    Dosya adlarını değiştirmeyin; README'deki "en son sürümü indir" bağlantıları bu adlara göre çalışır.
+
+</details>
+
+## Sorun bildirme
+
+Yanlış, tuhaf ya da eksik bir metin görürseniz veya kurulumda sorun yaşarsanız [Discord sunucumdan](https://discord.gg/pGhysmFGEE), mümkünse ekran görüntüsüyle bildirin. Bu depo yorumlara ve bildirimlere kapalı.
+
+## Destek
+
+Yama ücretsiz olarak herkesin kullanımına açık. Beğenip destek olmak isteyenler [Kick kanalıma](https://kick.com/vechiron) abone olabilir. Yaptığım öteki Türkçe yamalar [GitHub sayfamda](https://github.com/vechiron?tab=repositories).
+
+## İletişim
+
+**Ahmet Gürkan** (Vechiron) · [vechiron@gmail.com](mailto:vechiron@gmail.com)
+
+Oyunun yapımcıları ya da hak sahipleri bu yamayla ilgili her türlü isteği, kaldırılması dahil, bu adrese yazabilir.
+
+*To the developers and rights holders: this is a free, non-commercial fan project. If you would like anything changed or removed, please write to the address above.*
 
 ## Lisans
 
